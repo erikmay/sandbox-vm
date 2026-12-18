@@ -4,7 +4,7 @@
 # old template. No credentials go into the image; scripts/incus/new-sandbox.sh injects them.
 set -euo pipefail
 export DEBIAN_FRONTEND=noninteractive
-NODE_VERSIONS=${NODE_VERSIONS:-"24 26"}   # first one is the default
+NODE_VERSIONS=${NODE_VERSIONS:-"24 26.15.1"}   # first one is the default
 step() { printf '\n==> %s\n' "$*"; }
 as_agent() { sudo -u agent -H env PATH="$AGENT_PATH" MISE_DATA_DIR=/opt/mise bash -lc "$*"; }
 
