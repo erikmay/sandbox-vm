@@ -27,7 +27,7 @@ updating tools inside the template or the sandboxes.
 | User | `agent` (uid 1000), passwordless sudo, locked password, home `/home/agent`, work dir `~/work` | The stock `ubuntu` user is renamed |
 | Shell env | `/etc/environment` and `/etc/profile.d/00-agent-env.sh` | Agents run `bash -c` without a login shell, so PATH can't live in `.bashrc` |
 | System | build-essential, cmake, common `-dev` headers, git, git-lfs, curl, jq, ripgrep, fd, fzf, tmux, dtach, vim, htop, strace, sqlite3, shellcheck, fonts, `ncurses-term` | Timezone UTC, locale `en_US.UTF-8` |
-| Node | 24 (default) and 26 via [mise](https://mise.jdx.dev) in `/opt/mise`; pnpm and bun via mise | No corepack: it's gone from Node 25+ |
+| Node | 26.15.1 via [mise](https://mise.jdx.dev) in `/opt/mise`; pnpm and bun via mise | No corepack: it's gone from Node 25+ |
 | Python | System 3.12 with venv and headers; [uv](https://docs.astral.sh/uv/) for anything else | No poetry/ruff/mypy preinstalled, `uvx` covers them |
 | Go, Rust | Go via mise; Rust via rustup (minimal profile, clippy, rustfmt) | Cheap on a thin pool |
 | Docker | Docker CE, compose, buildx from Docker's repo; `agent` in the `docker` group | Socket-activated: dockerd only starts on first use |

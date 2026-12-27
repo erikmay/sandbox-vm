@@ -16,8 +16,8 @@ for t in node npm pnpm bun python3 uv go rustc cargo gh git git-lfs docker jq yq
 done
 check "codex code-mode host and exec server installed" bash -c 'test -x /opt/codex/bin/codex-code-mode-host && command -v codex-code-mode-host codex-exec-server >/dev/null'
 check "bubblewrap works for the agent (Codex's own sandbox)" as_agent 'bwrap --ro-bind / / --dev /dev --proc /proc true'
-check "node default is first configured version" as_agent 'node --version | grep -q "^v24\."'
-check "node 26.15.1 or later on 26.x" as_agent 'version=$(mise exec node@26 -- node --version) && [[ $version == v26.* ]] && dpkg --compare-versions "${version#v}" ge 26.15.1'
+check "node default is 26.15.1" as_agent 'node --version | grep -q "^v26\.15\.1$"'
+check "node@26 resolves to 26.15.1" as_agent 'mise exec node@26 -- node --version | grep -q "^v26\.15\.1$"'
 check "PATH without login shell (env -i + /etc/environment)" bash -c 'su agent -s /bin/bash -c "command -v claude && command -v node" >/dev/null'
 
 check "dockerd not running before first use" bash -c '! systemctl is-active --quiet docker.service'
